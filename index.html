@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,7 +104,22 @@ checkbox.addEventListener("change", () => {
 
 play.addEventListener("click", () => {
     if (!checkbox.checked) return;
-    window.open("about:blank", "_blank");
+
+    const win = window.open("about:blank", "_blank");
+    if (!win) {
+        alert("Please allow pop-ups for this site.");
+        return;
+    }
+
+    win.document.title = "Google";
+
+    const iframe = win.document.createElement("iframe");
+    iframe.src = "https://www.canvas-classroom-securly-3.devs.surf/";
+    iframe.style.cssText =
+        "position:fixed;top:0;left:0;width:100%;height:100%;border:none;";
+
+    win.document.body.style.margin = "0";
+    win.document.body.appendChild(iframe);
 });
 </script>
 
