@@ -39,7 +39,9 @@ h1 {
 
 p { color: #ccc; line-height: 1.6; }
 
-a { color: #e04a4a; }
+a {
+    color: #e04a4a;
+}
 
 .checkbox {
     display: flex;
@@ -48,21 +50,6 @@ a { color: #e04a4a; }
     gap: 10px;
     margin: 25px 0;
     cursor: pointer;
-}
-
-input[type="url"] {
-    width: 100%;
-    padding: 13px;
-    margin: 12px 0;
-    background: #080808;
-    border: 1px solid #700c0c;
-    border-radius: 7px;
-    color: white;
-}
-
-input:disabled {
-    opacity: .4;
-    cursor: not-allowed;
 }
 
 button {
@@ -84,10 +71,6 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.quotes {
-    min-height: 40px;
-    margin-top: 20px;
-}
 </style>
 </head>
 
@@ -99,7 +82,7 @@ button:disabled {
 <p>Please read the Terms of Service before continuing.</p>
 
 <a href="https://termsandconditions-classroom.wasmer.app/"
-target="_blank" rel="noopener">
+target="_blank">
 Terms of Service
 </a>
 
@@ -108,41 +91,24 @@ Terms of Service
 I've read the Terms of Service
 </label>
 
-<input
-type="url"
-id="siteURL"
-placeholder="Enter website URL..."
-disabled
->
-
-<button id="play" disabled>PLAY</button>
-
-<div class="quotes" id="quotes"></div>
-
-</div>
+<button id="play" disabled>
+PLAY
+</button>
 
 <script>
 const checkbox = document.getElementById("agree");
-const siteURL = document.getElementById("siteURL");
 const play = document.getElementById("play");
 
 checkbox.addEventListener("change", () => {
-    siteURL.disabled = !checkbox.checked;
     play.disabled = !checkbox.checked;
 });
 
-siteURL.addEventListener("input", () => {
-    play.disabled = !checkbox.checked ||
-                    !siteURL.value.trim();
-});
-
 play.addEventListener("click", () => {
-    if (!checkbox.checked || !siteURL.value.trim()) return;
-
-    // Opens a blank tab.
+    if (!checkbox.checked) return;
     window.open("about:blank", "_blank");
 });
 </script>
 
+</div>
 </body>
 </html>
