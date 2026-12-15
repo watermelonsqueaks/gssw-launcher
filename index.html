@@ -39,9 +39,7 @@ h1 {
 
 p { color: #ccc; line-height: 1.6; }
 
-a {
-    color: #e04a4a;
-}
+a { color: #e04a4a; }
 
 .checkbox {
     display: flex;
@@ -64,7 +62,7 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     background: #b51b1b;
 }
 
@@ -78,6 +76,7 @@ button:disabled {
 </head>
 
 <body>
+
 <div class="container">
 
 <h1>GEEKSKIDSCHOOLWORK</h1>
@@ -85,7 +84,7 @@ button:disabled {
 <p>Please read the Terms of Service before continuing.</p>
 
 <a href="https://termsandconditions-classroom.wasmer.app/"
-target="_blank">
+target="_blank" rel="noopener noreferrer">
 Terms of Service
 </a>
 
@@ -102,9 +101,27 @@ I've read the Terms of Service
     <button disabled data-link="5">LINK #5</button>
 </div>
 
+</div>
+
 <script>
 const checkbox = document.getElementById("agree");
 const buttons = document.querySelectorAll("#links button");
+
+// ===================================
+// CHANGE EACH WEBSITE URL HERE
+// ===================================
+
+const links = {
+    1: "https://www.google.com/",
+    2: "https://www.youtube.com/",
+    3: "https://www.wikipedia.org/",
+    4: "https://www.bing.com/",
+    5: "https://www.example.com/"
+};
+
+// ===================================
+// BUTTON FUNCTIONALITY
+// ===================================
 
 checkbox.addEventListener("change", () => {
     buttons.forEach(button => {
@@ -116,12 +133,16 @@ buttons.forEach(button => {
     button.addEventListener("click", () => {
         if (!checkbox.checked) return;
 
-        window.open("https://www.google.com/", "_blank");
+        const number = button.dataset.link;
+        const destination = links[number];
+
+        if (destination) {
+            window.open(destination, "_blank", "noopener,noreferrer");
+        }
     });
 });
 </script>
 
-</div>
 </body>
 </html>
 ```
